@@ -1,0 +1,74 @@
+﻿@* @model IEnumerable<MULTIPLE_VIEW.Models.Student> *@
+@model MULTIPLE_VIEW.Models.SchoolViewModel
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Welcome</h1>
+    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+</div>
+@if(Model.myStudents.Any())
+{
+<h2>STUDENTS DATA</h2>
+<div class="table">
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>NAME</th>
+                <th>GENDER</th>
+                <th>STANDARD</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.myStudents)
+            {
+                <tr>
+                    <td>@item.Id</td>
+                    <td>@item.Name</td>
+                    <td>@item.Gender</td>
+                    <td>@item.Standard</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    </div>
+}
+else
+{
+    <h2>No Students Found...</h2>
+}
+<br />
+@if(Model.myTeachers.Any())
+{
+<h2>TEACHERS DATA</h2>
+<div class="table">
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>NAME</th>
+                <th>QUALIFICATION</th>
+                <th>SALARY</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.myTeachers)
+            {
+                <tr>
+                    <td>@item.Id</td>
+                    <td>@item.Name</td>
+                    <td>@item.Qualification</td>
+                    <td>@item.Salary</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+}
+else
+{
+    <h2>No Teachers Found...</h2>
+}
+
